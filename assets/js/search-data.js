@@ -30,14 +30,14 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/teaching/";
           },
-        },{id: "dropdown-books-amp-music",
-              title: "Books &amp; music",
-              description: "",
-              section: "Dropdown",
-              handler: () => {
-                window.location.href = "/books/";
-              },
-            },{id: "books-vento-ibérico",
+        },{id: "nav-books-and-music",
+          title: "books and music",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/books/";
+          },
+        },{id: "books-vento-ibérico",
           title: 'Vento Ibérico',
           description: "",
           section: "Books",handler: () => {
@@ -129,7 +129,7 @@ ninja.data = [{
         title: 'ORCID',
         section: 'Socials',
         handler: () => {
-          window.open("https://orcid.org/https://orcid.org/0000-0002-9542-3334", "_blank");
+          window.open("https://orcid.org/0000-0002-9542-3334", "_blank");
         },
       },{
         id: 'social-scholar',
