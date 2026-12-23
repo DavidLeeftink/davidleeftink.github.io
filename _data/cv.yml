@@ -59,7 +59,7 @@
 - title: Talks
   type: time_table
   contents:
-    - title: From Micrometer-Precision Control to Deep-Space Planning: Navigating Uncertainty in Autonomous Systems
+    - title: "From Micrometer-Precision Control to Deep-Space Planning: Navigating Uncertainty in Autonomous Systems"
       institution: Research Seminar (Oberseminar Intelligent Autonomous Systems), TU Darmstadt.
     - title: Probabilistic Pontryagin's Principle for Model-Based Reinforcement Learning in Continuous-Time
       institution: Workshop on Theory of Control and Reinforcement Learning, CWI Amsterdam, 2025.
