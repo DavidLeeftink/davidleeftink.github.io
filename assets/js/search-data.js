@@ -84,17 +84,17 @@ ninja.data = [{
           section: "News",},{id: "news-paper-accepted-our-recent-work-on-bayesian-optimization-for-semiconductor-manufacturing-has-been-accepted-for-ifac-s-control-engineering-practice",
           title: 'Paper accepted: Our recent work on Bayesian Optimization for Semiconductor Manufacturing has been...',
           description: "",
-          section: "News",},{id: "news-winner-poster-prize-very-happy-to-have-received-the-power-award-for-the-natural-computing-and-neurotechnology-theme-at-the-donders-day-of-2026-i-presented-on-our-recent-preprint-on-neural-co-state-policies-photo",
-          title: 'Winner Poster Prize: Very happy to have received the power award for the...',
+          section: "News",},{id: "news-winner-poster-prize-very-happy-to-have-received-the-poster-award-for-the-natural-computing-and-neurotechnology-theme-at-the-donders-day-of-2026-i-presented-on-our-recent-preprint-on-neural-co-state-policies-photo",
+          title: 'Winner Poster Prize: Very happy to have received the poster award for the...',
           description: "",
           section: "News",},{id: "news-squiddmeet-seminar-i-visited-tu-delft-to-give-a-talk-at-the-local-seminar-organized-by-the-sequential-decision-making-group-thanks-for-having-me",
           title: 'SquidDMeet seminar: I visited TU Delft to give a talk at the local...',
           description: "",
-          section: "News",},{id: "news-visiting-tu-darmstadt-for-the-next-couple-of-months-i-will-be-in-darmstadt-visiting-the-intelligent-autonoumous-systems-ias-group-of-prof-jan-peters-if-you-are-nearby-please-reach-out",
+          section: "News",},{id: "news-visiting-tu-darmstadt-for-the-next-couple-of-months-i-will-be-in-darmstadt-visiting-the-intelligent-autonomous-systems-ias-group-of-prof-jan-peters-if-you-are-nearby-please-reach-out",
           title: 'Visiting TU Darmstadt: For the next couple of months, I will be in...',
           description: "",
-          section: "News",},{id: "news-iclr-2027-our-work-hidden-states-as-value-gradient-has-been-accepted-at-iclr-2027",
-          title: 'ICLR 2027: Our work Hidden States as Value Gradient has been accepted at...',
+          section: "News",},{id: "news-iclr-2027-our-work-hidden-states-as-value-gradients-has-been-accepted-at-iclr-2027",
+          title: 'ICLR 2027: Our work Hidden States as Value Gradients has been accepted at...',
           description: "",
           section: "News",},{
         id: 'social-bluesky',
@@ -108,7 +108,7 @@ ninja.data = [{
         title: 'email',
         section: 'Socials',
         handler: () => {
-          window.open("mailto:%64%61%76%69%64.%6C%65%65%66%74%69%6E%6B@%72%75.%6E%6C", "_blank");
+          window.open("mailto:%68%64%66%6C%65%65%66%74%69%6E%6B@%67%6D%61%69%6C.%63%6F%6D", "_blank");
         },
       },{
         id: 'social-github',
