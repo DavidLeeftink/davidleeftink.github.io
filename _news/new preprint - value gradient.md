@@ -6,5 +6,5 @@ inline: true
 related_posts: false
 ---
 
-**New preprint:** We have a new preprint online, called [Hidden States as Value Gradient](https://arxiv.org/pdf/2605.05373). Happy to hear any thoughts on it!
+**ICLR 2027** Our work [Hidden States as Value Gradient](https://arxiv.org/pdf/2605.05373) has been accepted at ICLR 2027.
 
