@@ -93,8 +93,8 @@ ninja.data = [{
           section: "News",},{id: "news-visiting-tu-darmstadt-for-the-next-couple-of-months-i-will-be-in-darmstadt-visiting-the-intelligent-autonoumous-systems-ias-group-of-prof-jan-peters-if-you-are-nearby-please-reach-out",
           title: 'Visiting TU Darmstadt: For the next couple of months, I will be in...',
           description: "",
-          section: "News",},{id: "news-new-preprint-we-have-a-new-preprint-online-called-hidden-states-as-value-gradient-happy-to-hear-any-thoughts-on-it",
-          title: 'New preprint: We have a new preprint online, called Hidden States as Value...',
+          section: "News",},{id: "news-iclr-2027-our-work-hidden-states-as-value-gradient-has-been-accepted-at-iclr-2027",
+          title: 'ICLR 2027: Our work Hidden States as Value Gradient has been accepted at...',
           description: "",
           section: "News",},{
         id: 'social-bluesky',
