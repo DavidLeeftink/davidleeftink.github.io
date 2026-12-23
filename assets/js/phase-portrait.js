@@ -41,12 +41,15 @@
   const WHITE = "255, 255, 255";
   const LOW = [190, 134, 255]; // purple: lower theta
   const HIGH = [104, 236, 140]; // green: higher theta
-  const LOOSE = 20; // style "target": uncontrolled particles, on a wide screen
+  const LOOSE = 7; // style "target": uncontrolled particles, on a wide screen
   const PULSE = STYLE === "target" ? 85 : 120; // frames that the target stays visible
   const TRACERS = 0.00105; // swarm: tiny particles per pixel
 
   const ctx = canvas.getContext("2d");
+  // The flow lines never change, so they get their own canvas and are drawn once
   const field = document.createElement("canvas");
+  field.setAttribute("aria-hidden", "true");
+  canvas.parentElement.insertBefore(field, canvas);
   const still = window.matchMedia("(prefers-reduced-motion: reduce)");
   let width = 0;
   let height = 0;
@@ -64,6 +67,11 @@
   let frame = null;
   let visible = true;
   let tick = 0;
+  let slow = 0; // 1: lower resolution, 2: also half the frames
+  let before = null;
+  let owed = 0;
+  let late = 0;
+  let seen = 0;
 
   const random = (a, b) => a + Math.random() * (b - a);
   const flow = (x, p, theta) => [theta * Math.sin(x) - p, -theta * p * Math.cos(x) - Q * Math.sin(x)];
@@ -77,10 +85,11 @@
   }
 
   function drawField() {
-    field.width = canvas.width;
-    field.height = canvas.height;
+    const sharp = Math.min(2, Math.max(1.5, window.devicePixelRatio || 1));
+    field.width = Math.round(width * sharp);
+    field.height = Math.round(height * sharp);
     const g = field.getContext("2d");
-    g.scale(ratio, ratio);
+    g.scale(sharp, sharp);
     g.strokeStyle = STYLE === "swarm" ? "rgba(217, 168, 255, 0.07)" : narrow ? "rgba(217, 168, 255, 0.15)" : "rgba(217, 168, 255, 0.2)";
     g.lineWidth = 1;
     g.lineJoin = "round";
@@ -129,14 +138,11 @@
   }
 
   // Style "target": groups start from the left and from the right in turn,
-  // mostly towards the target in the middle
+  // always towards the target in the middle
   function addNextTargetGroup() {
     side = -side;
     if (narrow) return addTargetGroup(side * random(1.45, 1.8));
-    const reach = Math.min(5.2, width / 2 / scale);
-    const others = Math.floor((width / 2 / scale + 1) / (2 * Math.PI));
-    const target = Math.random() < 0.8 ? 0 : Math.round(random(-others, others));
-    addTargetGroup(target * 2 * Math.PI + side * random(0.76, 0.97) * reach);
+    addTargetGroup(side * random(0.76, 0.97) * Math.min(5.2, width / 2 / scale));
   }
 
   // Style "steer": both sides start together, equally far away
@@ -154,11 +160,11 @@
   }
 
   function addTargetGroup(x) {
-    // Targets lie at multiples of 2 pi
-    const goal = Math.abs(x) < 5.4 ? 0 : Math.round(x / (2 * Math.PI)) * 2 * Math.PI;
+    if (Math.abs(x) > 5.4) return; // too far away from the target in the middle
+    const goal = 0;
     const way = x >= goal ? 1 : -1;
     const particles = [];
-    const count = STYLE === "steer" ? 1 : 14;
+    const count = STYLE === "steer" ? 1 : 10;
     for (let i = 0; i < count; i++) {
       const nominal = i === count - 1; // drawn last, on top
       const c = nominal ? 0 : random(-1, 1);
@@ -315,7 +321,7 @@
       if (Math.abs(one.s[0]) < 0.82 * awayFrom()) one.life = Math.min(one.life, one.age + 35);
     });
     loose = loose.filter((one) => one.age < one.life);
-    if (tick % 4 === 0 && loose.length < Math.max(5, (LOOSE * width) / 1300)) addLoose();
+    if (tick % 30 === 0 && loose.length < Math.min(9, Math.max(5, (LOOSE * width) / 1300))) addLoose();
   }
 
   function drawLoose() {
@@ -324,14 +330,15 @@
     loose.forEach((one) => {
       const fade = 0.95 * Math.min(1, one.age / 40, (one.life - one.age) / 35);
       const t = one.trail;
-      for (let k = 0; k < 10; k++) {
-        const from = t.length - 1 - k * 11;
-        const to = Math.max(0, from - 11);
+      for (let k = 0; k < 5; k++) {
+        const from = t.length - 1 - k * 22;
+        const to = Math.max(0, from - 22);
         if (from <= to) break;
-        ctx.strokeStyle = "rgba(" + COLORS[0] + ", " + fade * 0.8 * (1 - k / 10) + ")";
+        ctx.strokeStyle = "rgba(" + COLORS[0] + ", " + fade * 0.8 * (1 - k / 5) + ")";
         ctx.beginPath();
         ctx.moveTo(t[from][0], t[from][1]);
-        for (let i = from - 1; i >= to; i--) ctx.lineTo(t[i][0], t[i][1]);
+        for (let i = from - 3; i > to; i -= 3) ctx.lineTo(t[i][0], t[i][1]);
+        ctx.lineTo(t[to][0], t[to][1]);
         ctx.stroke();
       }
       const end = t[t.length - 1];
@@ -394,7 +401,7 @@
         group.arrived = true;
         pulses.push({ x: group.target, age: 0 });
       });
-      if (tick % 95 === 0 && groups.length < 5) addNextTargetGroup();
+      if (tick % 130 === 0 && groups.length < 4) addNextTargetGroup();
     } else if (STYLE === "steer") {
       groups.forEach((group) => {
         if (group.age === group.travel) {
@@ -415,7 +422,6 @@
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.globalAlpha = 1;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(field, 0, 0);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     drawTracers();
     drawLoose();
@@ -427,7 +433,8 @@
       group.particles.forEach((one) => {
         const t = one.trail;
         const end = t[t.length - 1];
-        const parts = 14;
+        const parts = STYLE === "target" ? 9 : 14;
+        const skip = 4; // the points lie close together, one in four is enough
         // The trail fades out towards its tail
         for (let k = 0; k < parts; k++) {
           const from = t.length - 1 - Math.round((k * TRAIL) / parts);
@@ -436,7 +443,8 @@
           ctx.strokeStyle = "rgba(" + one.color + "," + fade * 0.85 * (1 - k / parts) + ")";
           ctx.beginPath();
           ctx.moveTo(t[from][0], t[from][1]);
-          for (let i = from - 1; i >= to; i--) ctx.lineTo(t[i][0], t[i][1]);
+          for (let i = from - skip; i > to; i -= skip) ctx.lineTo(t[i][0], t[i][1]);
+          ctx.lineTo(t[to][0], t[to][1]);
           ctx.stroke();
         }
         if (arrived) return;
@@ -461,10 +469,35 @@
     drawPulses();
   }
 
-  function loop() {
-    advance();
-    draw();
+  // The same speed on every screen: 60 steps per second, also at 120 or 144 Hz
+  const STEP = 1000 / 60;
+
+  function loop(now) {
     frame = requestAnimationFrame(loop);
+    if (before === null) before = now - STEP;
+    const passed = now - before;
+    before = now;
+    owed += Math.min(passed, 100);
+    checkSpeed(passed);
+    const steps = Math.floor(owed / STEP + 0.05);
+    if (steps < (slow > 1 ? 2 : 1)) return;
+    owed = Math.max(0, owed - steps * STEP);
+    for (let i = 0; i < steps; i++) advance();
+    draw();
+  }
+
+  // Use a simpler setting when the computer cannot keep up
+  function checkSpeed(passed) {
+    if (slow > 1 || passed > 250) return;
+    seen += 1;
+    if (passed > 24) late += 1;
+    if (seen < 90) return;
+    if (late > 30) {
+      slow += 1;
+      setResolution();
+    }
+    seen = 0;
+    late = 0;
   }
 
   function update() {
@@ -473,7 +506,17 @@
     if (!run && frame !== null) {
       cancelAnimationFrame(frame);
       frame = null;
+      before = null;
     }
+  }
+
+  // Extra pixels keep thin lines smooth, but large screens need a limit
+  function setResolution() {
+    const screen = window.devicePixelRatio || 1;
+    const wanted = screen < 1.5 ? screen * 1.5 : Math.min(screen, 2);
+    ratio = slow > 0 ? 1 : Math.max(1, Math.min(wanted, Math.sqrt(2600000 / (width * height))));
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
   }
 
   function resize() {
@@ -481,9 +524,6 @@
     if (!box.width || (box.width === width && box.height === height)) return;
     width = box.width;
     height = box.height;
-    // Ordinary screens get twice the pixels, so thin lines stay smooth
-    const screen = window.devicePixelRatio || 1;
-    ratio = screen < 1.5 ? screen * 2 : Math.min(screen, 2.5);
     scale = Math.max(80, height / (CONTROL ? 6.3 : 4.6));
     centerX = width / 2;
     centerY = height / 2;
@@ -497,8 +537,7 @@
       centerY = at.top - box.top + at.height * 0.52;
       scale = Math.max(46, Math.min(scale, free / 2.1));
     }
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
+    setResolution();
     drawField();
     groups = [];
     tracers = [];

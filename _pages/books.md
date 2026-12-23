@@ -1,8 +1,9 @@
 ---
 layout: book-shelf
-title: Books and music
+title: books and music
 permalink: /books/
-nav: false
+nav: true
+nav_order: 8
 collection: books
 ---
 

@@ -479,7 +479,8 @@ body {
   position: relative;
   width: 100vw;
   margin-left: calc(50% - 50vw);
-  margin-top: -3rem;
+  margin-top: calc(-3rem - 12px); // a little under the menu bar, so no gap can show
+  padding-top: 12px;
   background-color: var(--refresh-ink);
   overflow: hidden;
 
@@ -489,13 +490,25 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    // Fainter behind the name, so the text stays easy to read
-    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.45) 30%, #000 60%);
-    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.45) 30%, #000 60%);
+  }
+
+  // Darker behind the name, so the text stays easy to read. A layer on top is
+  // much lighter to draw than a mask on the moving canvas.
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image: linear-gradient(to right, rgba(36, 8, 63, 0.55) 30%, rgba(36, 8, 63, 0) 60%);
   }
 
   .hero-inner {
     position: relative;
+    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -686,7 +699,8 @@ body {
         flex-direction: column;
 
         img.preview {
-          height: 270px;
+          height: auto;
+          max-height: 420px;
         }
       }
 
@@ -745,7 +759,7 @@ body {
       }
 
       .abbr img.preview {
-        height: 210px;
+        height: auto;
       }
 
       .title {
@@ -825,4 +839,36 @@ body {
   padding: 1rem 1.25rem;
   background-color: var(--refresh-tint);
   border-radius: 12px;
+}
+
+// Menu on one line, also in narrow windows
+
+.navbar .navbar-nav .nav-link {
+  white-space: nowrap;
+}
+
+@media (min-width: 576px) and (max-width: 719.98px) {
+  .navbar.navbar-light .navbar-nav .nav-item .nav-link {
+    padding-left: 0.3rem;
+    padding-right: 0.3rem;
+    font-size: 0.82rem;
+  }
+
+  // Only the icon of the search button
+  #search-toggle .nav-link {
+    font-size: 0 !important;
+
+    i {
+      font-size: 1rem;
+    }
+  }
+}
+
+// The menu bar is lower on phones; keep the banner right below it
+
+@media (max-width: 575.98px) {
+  .hero {
+    margin-top: calc(-3rem - 28px);
+    padding-top: 28px;
+  }
 }

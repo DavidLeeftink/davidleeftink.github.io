@@ -61,6 +61,8 @@
   contents:
     - title: "From Micrometer-Precision Control to Deep-Space Planning: Navigating Uncertainty in Autonomous Systems"
       institution: Research Seminar (Oberseminar Intelligent Autonomous Systems), TU Darmstadt.
+    - title: SquidDMeet Seminar
+      institution: Sequential Decision Making group, TU Delft, 2026.
     - title: Probabilistic Pontryagin's Principle for Model-Based Reinforcement Learning in Continuous-Time
       institution: Workshop on Theory of Control and Reinforcement Learning, CWI Amsterdam, 2025.
       description:
