@@ -479,7 +479,7 @@ body {
   position: relative;
   width: 100vw;
   margin-left: calc(50% - 50vw);
-  margin-top: calc(-3rem - 12px); // a little under the menu bar, so no gap can show
+  margin-top: -3.75rem; // a little under the menu bar, so no gap can show
   padding-top: 12px;
   background-color: var(--refresh-ink);
   overflow: hidden;
@@ -868,7 +868,7 @@ body {
 
 @media (max-width: 575.98px) {
   .hero {
-    margin-top: calc(-3rem - 28px);
+    margin-top: -4.75rem;
     padding-top: 28px;
   }
 }
