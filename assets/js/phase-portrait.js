@@ -55,9 +55,10 @@
   let height = 0;
   let ratio = 1;
   let scale = 1;
+  let tall = 1; // vertical scale, relative to the horizontal one
   let centerX = 0; // position of the target
   let centerY = 0;
-  let narrow = false; // phones: text and photo below each other
+  let narrow = false; // phones: the whole figure in a strip below the text
   let groups = [];
   let tracers = [];
   let loose = [];
@@ -75,8 +76,8 @@
 
   const random = (a, b) => a + Math.random() * (b - a);
   const flow = (x, p, theta) => [theta * Math.sin(x) - p, -theta * p * Math.cos(x) - Q * Math.sin(x)];
-  const toScreen = (x, p) => [centerX + x * scale, centerY - p * scale];
-  const toState = (sx, sy) => [(sx - centerX) / scale, (centerY - sy) / scale];
+  const toScreen = (x, p) => [centerX + x * scale, centerY - p * scale * tall];
+  const toState = (sx, sy) => [(sx - centerX) / scale, (centerY - sy) / scale / tall];
 
   function step(x, p, theta, dt) {
     const a = flow(x, p, theta);
@@ -90,13 +91,13 @@
     field.height = Math.round(height * sharp);
     const g = field.getContext("2d");
     g.scale(sharp, sharp);
-    g.strokeStyle = STYLE === "swarm" ? "rgba(217, 168, 255, 0.07)" : narrow ? "rgba(217, 168, 255, 0.15)" : "rgba(217, 168, 255, 0.2)";
+    g.strokeStyle = STYLE === "swarm" ? "rgba(217, 168, 255, 0.07)" : narrow ? "rgba(217, 168, 255, 0.1)" : "rgba(217, 168, 255, 0.2)";
     g.lineWidth = 1;
     g.lineJoin = "round";
     const reachX = Math.max(centerX, width - centerX) / scale + 1;
-    const reachP = Math.max(centerY, height - centerY) / scale + 1;
+    const reachP = Math.max(centerY, height - centerY) / scale / tall + 1;
     for (let x = -Math.ceil(reachX / Math.PI) * Math.PI; x <= reachX; x += Math.PI / 2) {
-      for (let p = -reachP; p <= reachP; p += 0.42) {
+      for (let p = -reachP; p <= reachP; p += narrow ? 0.95 : 0.42) {
         for (const dt of [0.015, -0.015]) {
           let s = [x, p];
           g.beginPath();
@@ -141,13 +142,12 @@
   // always towards the target in the middle
   function addNextTargetGroup() {
     side = -side;
-    if (narrow) return addTargetGroup(side * random(1.45, 1.8));
     addTargetGroup(side * random(0.76, 0.97) * Math.min(5.2, width / 2 / scale));
   }
 
   // Style "steer": both sides start together, equally far away
   function addWave() {
-    const x = narrow ? random(1.45, 1.8) : random(0.82, 0.97) * Math.min(5.2, width / 2 / scale);
+    const x = random(0.82, 0.97) * Math.min(5.2, width / 2 / scale);
     addTargetGroup(-x);
     addTargetGroup(x);
   }
@@ -363,7 +363,7 @@
       };
       for (const delay of [0, 0.18]) {
         const u = (t - delay) / (1 - delay);
-        if (u > 0) ring(5 + (narrow ? 22 : 42) * Math.sqrt(u), 0.8 * (1 - u) ** 1.6);
+        if (u > 0) ring(5 + (narrow ? 18 : 42) * Math.sqrt(u), 0.8 * (1 - u) ** 1.6);
       }
       if (STYLE === "target") return ring(5, 0.95 * Math.min(1, pulse.age / 6) * (1 - t) ** 0.8);
       ctx.fillStyle = "rgba(255, 255, 255, " + (1 - t) ** 1.2 + ")";
@@ -527,15 +527,12 @@
     scale = Math.max(80, height / (CONTROL ? 6.3 : 4.6));
     centerX = width / 2;
     centerY = height / 2;
-    // On phones the target moves to the empty space next to the photo, away from the text
-    const photo = canvas.parentElement.querySelector(".hero-photo");
-    narrow = CONTROL && width < 768 && photo !== null;
+    // On phones the strip is low and narrow: fit the whole figure in it
+    narrow = CONTROL && width < 768;
+    tall = 1;
     if (narrow) {
-      const at = photo.getBoundingClientRect();
-      const free = box.right - at.right;
-      centerX = width - free / 2;
-      centerY = at.top - box.top + at.height * 0.52;
-      scale = Math.max(46, Math.min(scale, free / 2.1));
+      scale = width / 10.2;
+      tall = height / 9 / scale;
     }
     setResolution();
     drawField();

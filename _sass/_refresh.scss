@@ -724,17 +724,55 @@ body {
 }
 
 @media (max-width: 767.98px) {
+  // Small photo next to the name, and below them the whole figure in a strip
   .hero .hero-inner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2rem;
+    display: block;
     min-height: 0;
-    padding: 3rem 15px;
+    padding: 1.6rem 15px 205px;
+  }
+
+  .hero .post-title {
+    font-size: clamp(2.5rem, 12vw, 3.4rem);
+  }
+
+  .hero .hero-headline {
+    max-width: none;
+    margin-top: 0.8rem;
+    padding-right: 128px; // room for the photo
+    font-size: 1.06rem;
+    text-wrap: wrap;
+  }
+
+  .hero .hero-social {
+    margin-top: 1.15rem;
+
+    .contact-icons {
+      font-size: 1.3rem;
+    }
   }
 
   .hero .hero-photo {
-    flex: none;
-    width: 60%;
+    position: absolute;
+    top: 1.6rem;
+    right: 15px;
+    width: 112px;
+
+    img {
+      border-radius: 14px;
+    }
+  }
+
+  .hero canvas {
+    top: auto;
+    bottom: 0;
+    height: 200px;
+  }
+
+  // The lines fade in below the text
+  .hero::after {
+    top: auto;
+    height: 200px;
+    background-image: linear-gradient(to bottom, #24083f 0%, rgba(36, 8, 63, 0) 35%);
   }
 
   .home .home-intro {
