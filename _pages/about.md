@@ -31,7 +31,7 @@ latest_posts:
 ---
 I am a PhD candidate at the Donders Institute for Brain, Cognition and Behaviour (Radboud University), supervised by [Dr. Max Hinne](https://www.ru.nl/personen/hinne-m) and [Prof. Marcel van Gerven](https://www.ru.nl/personen/gerven-m-van).
 
-<p class="home-callout">I am looking for <strong>postdoc positions starting in autumn 2027</strong>. If my work fits your group, feel free to <a href="mailto:{{ site.data.socials.email | encode_email }}">reach out</a>.</p>
+<p class="home-callout">I am looking for <strong>postdoc positions starting in autumn 2027</strong>. If my work fits your group, I'd be happy to <a href="mailto:{{ site.data.socials.email | encode_email }}">get in touch</a>.</p>
 
 My research focuses on reinforcement learning and control for dynamical systems under uncertainty. I approach deep **reinforcement learning** through the lens of *optimal control* and *probability* theory, aiming to understand and improve decision-making. 
 
