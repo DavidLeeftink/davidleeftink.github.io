@@ -1,0 +1,827 @@
+/*******************************************************************************
+ * Visual refresh (December 2026)
+ *
+ * All changes to the look of the site live in this file. To switch them off,
+ * delete the "refresh" line in assets/css/main.scss.
+ ******************************************************************************/
+
+// Colors: same purple as before, with softer neutrals around it
+
+:root {
+  --global-text-color: #1d1a22;
+  --global-text-color-light: #6b6574;
+  --global-divider-color: #e9e6ed;
+  --refresh-tint: #f6f1fb;
+  --refresh-nav-bg: rgba(255, 255, 255, 0.82);
+}
+
+html[data-theme="dark"] {
+  --global-bg-color: #17151b;
+  --global-card-bg-color: #1e1b24;
+  --global-text-color: #ebe8ef;
+  --global-text-color-light: #a49dad;
+  --global-divider-color: #332f3a;
+  --refresh-tint: #29232f;
+  --refresh-nav-bg: rgba(23, 21, 27, 0.82);
+}
+
+// Typography
+
+body {
+  font-family: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.post {
+  .post-header {
+    margin-bottom: 1.75rem;
+  }
+
+  .post-title {
+    font-size: 2.75rem;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+
+    .font-weight-bold {
+      font-weight: 700 !important;
+    }
+  }
+
+  .post-description {
+    font-size: 1rem;
+    color: var(--global-text-color-light);
+  }
+
+  article > h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin-top: 3.5rem;
+    margin-bottom: 1rem;
+  }
+
+  article > h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-top: 2.5rem;
+  }
+}
+
+article p a,
+article li a:not(.btn),
+.news td a {
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+
+// Navigation
+
+.navbar {
+  background-color: var(--refresh-nav-bg);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  opacity: 1;
+  line-height: 1.5;
+}
+
+.navbar.navbar-light .navbar-nav .nav-item {
+  .nav-link {
+    font-size: 0.95rem;
+    color: var(--global-text-color-light);
+
+    &:hover {
+      color: var(--global-theme-color);
+    }
+  }
+
+  &.active > .nav-link {
+    font-weight: 600;
+    color: var(--global-theme-color);
+  }
+}
+
+.navbar .dropdown-menu {
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(29, 26, 34, 0.1);
+}
+
+// Profile
+
+.profile {
+  img.z-depth-1 {
+    border-radius: 14px !important;
+    box-shadow: none !important;
+  }
+
+  .more-info {
+    margin-top: 0.75rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    line-height: 1.55;
+
+    p {
+      display: block;
+      color: var(--global-text-color-light);
+    }
+  }
+}
+
+@media (min-width: 576px) {
+  .profile.float-right {
+    margin-left: 2.5rem;
+  }
+}
+
+// News
+
+.news .table-responsive {
+  max-height: none !important; // the news page shows everything
+}
+
+.news table {
+  margin-bottom: 0;
+
+  tr + tr {
+    border-top: 1px solid var(--global-divider-color);
+  }
+
+  th,
+  td {
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+  }
+
+  th {
+    font-size: 0.9rem;
+    font-weight: 400;
+    line-height: 1.83;
+    padding-left: 0;
+    color: var(--global-text-color-light);
+    white-space: nowrap;
+  }
+
+  td strong {
+    font-weight: 600;
+  }
+}
+
+// Publications
+
+.publications {
+  margin-top: 1.5rem;
+
+  h2.bibliography {
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-align: left;
+    color: var(--global-text-color-light);
+    padding-top: 1.25rem;
+    margin-top: 2.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  ol.bibliography li {
+    margin-bottom: 2.25rem;
+
+    .abbr abbr.badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      line-height: 1.3;
+      padding: 0.3rem 0.5rem;
+      border-radius: 6px !important;
+      box-shadow: none;
+      white-space: normal;
+
+      // The venue colors are light, so their labels stay dark in dark mode too
+      > div {
+        color: #1d1a22;
+      }
+    }
+
+    // Figures keep a white background so they stay readable in dark mode
+    img.preview {
+      background-color: #fff;
+      border: 1px solid var(--global-divider-color);
+      border-radius: 10px !important;
+      box-shadow: none !important;
+      padding: 6px;
+    }
+
+    .title {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: -0.005em;
+      margin-bottom: 0.25rem;
+    }
+
+    .author,
+    .periodical {
+      font-size: 0.95rem;
+      color: var(--global-text-color-light);
+    }
+
+    .author > em {
+      font-weight: 600;
+      border-bottom: 0;
+    }
+
+    .periodical em {
+      color: var(--global-text-color-light);
+    }
+
+    .links {
+      margin-top: 0.5rem;
+
+      a.btn {
+        font-size: 0.8rem;
+        font-weight: 500;
+        text-transform: none;
+        color: var(--global-theme-color);
+        background-color: var(--refresh-tint);
+        border: 1px solid transparent;
+        border-radius: 6px;
+        padding: 0.25rem 0.75rem;
+        margin: 0 0.35rem 0.35rem 0;
+
+        &:hover {
+          border-color: var(--global-theme-color);
+        }
+      }
+    }
+
+    div.abstract.hidden {
+      border-color: transparent;
+    }
+
+    div.abstract.hidden.open {
+      border: 0;
+      border-radius: 10px;
+      background-color: var(--refresh-tint);
+      padding: 0.5rem;
+      text-align: left;
+    }
+  }
+}
+
+.bibsearch-form-input {
+  border-color: var(--global-divider-color) !important;
+  border-radius: 8px;
+}
+
+// CV
+
+.cv .card {
+  border: 0;
+  border-top: 1px solid var(--global-divider-color);
+  border-radius: 0;
+  box-shadow: none;
+  background-color: transparent;
+  padding: 1.75rem 0 0 !important;
+  margin-top: 1.75rem !important;
+
+  .card-title {
+    font-size: 1.35rem;
+    font-weight: 600 !important;
+    letter-spacing: -0.015em;
+  }
+
+  .card-text {
+    font-weight: 400 !important;
+  }
+
+  .list-group-item {
+    border: 0;
+    padding-left: 0;
+    padding-right: 0;
+
+    .badge {
+      color: var(--global-theme-color) !important;
+      background-color: var(--refresh-tint) !important;
+      box-shadow: none;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600 !important;
+      text-transform: none !important;
+      white-space: normal;
+      line-height: 1.35;
+      padding: 0.35rem 0.5rem;
+    }
+  }
+}
+
+// Books and music
+
+figure.cover {
+  img {
+    border-radius: 6px;
+  }
+
+  figcaption {
+    margin-top: 0.4rem;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+}
+
+// Social links
+
+.social {
+  margin-top: 4rem;
+
+  .contact-icons {
+    font-size: 2rem;
+
+    a {
+      margin: 0 0.4rem;
+
+      img,
+      svg {
+        width: 1.8rem;
+        height: 1.8rem;
+        margin-bottom: 0;
+      }
+
+      i::before {
+        color: var(--global-text-color-light);
+      }
+
+      &:hover i::before {
+        color: var(--global-theme-color);
+      }
+    }
+  }
+}
+
+// Footer: at the end of the page instead of a black bar over the content
+
+body {
+  padding-bottom: 0;
+}
+
+footer.fixed-bottom {
+  position: static;
+  margin-top: 3rem;
+  background-color: transparent;
+  border-top: 1px solid var(--global-divider-color);
+
+  .container {
+    color: var(--global-text-color-light);
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+}
+
+// Phones
+
+@media (max-width: 575.98px) {
+  .profile {
+    margin-bottom: 1.5rem;
+  }
+
+  .post .post-title {
+    font-size: 2.2rem;
+  }
+
+  .post article > h2 {
+    margin-top: 2.5rem;
+  }
+
+  .news th {
+    width: auto !important;
+    padding-right: 1rem;
+  }
+}
+
+/*******************************************************************************
+ * Bolder layout: dark violet navigation, homepage banner, large paper cards
+ ******************************************************************************/
+
+:root {
+  --refresh-ink: #24083f; // dark violet, from the purple of the site
+}
+
+// The banner is as wide as the window including the scrollbar; cut off the rest
+html,
+body {
+  overflow-x: clip;
+}
+
+// Older browsers (Safari before 16) do not know "clip"
+@supports not (overflow: clip) {
+  body {
+    overflow-x: hidden;
+  }
+}
+
+// Navigation: dark violet on every page
+
+.navbar,
+.navbar .dropdown-menu {
+  background-color: var(--refresh-ink);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-color: transparent;
+}
+
+.navbar.navbar-light {
+  .navbar-brand,
+  .navbar-brand span,
+  #light-toggle,
+  #light-toggle i,
+  #search-toggle,
+  #search-toggle .nav-link,
+  #search-toggle i,
+  .dropdown-item {
+    color: #fff !important;
+  }
+
+  .dropdown-item:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .navbar-nav .nav-item .nav-link {
+    color: rgba(255, 255, 255, 0.78);
+
+    &:hover {
+      color: #fff;
+    }
+  }
+
+  .navbar-nav .nav-item.active > .nav-link {
+    color: #fff;
+    box-shadow: inset 0 -2px 0 #d9a8ff;
+  }
+}
+
+.navbar-toggler .icon-bar {
+  background-color: #fff;
+}
+
+// Page titles
+
+.post .post-title {
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+// Homepage banner
+
+.hero {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-top: -3rem;
+  background-color: var(--refresh-ink);
+  overflow: hidden;
+
+  canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    // Fainter behind the name, so the text stays easy to read
+    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.45) 30%, #000 60%);
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.45) 30%, #000 60%);
+  }
+
+  .hero-inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    max-width: $max-content-width;
+    min-height: 540px;
+    margin: 0 auto;
+    padding: 4rem 15px;
+  }
+
+  .post-title {
+    margin: 0;
+    font-size: clamp(3.4rem, 9.5vw, 7rem);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 0.92;
+
+    span {
+      display: block;
+      color: #fff;
+    }
+  }
+
+  .hero-headline {
+    max-width: 24ch;
+    margin: 1.75rem 0 0;
+    font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+    font-weight: 500;
+    line-height: 1.35;
+    color: #ead6fb;
+    text-wrap: balance;
+  }
+
+  .hero-social {
+    margin-top: 2rem;
+    text-align: left;
+
+    .contact-icons {
+      font-size: 1.6rem;
+
+      a {
+        margin: 0 1.1rem 0 0;
+
+        i::before {
+          color: #fff;
+        }
+
+        &:hover i::before {
+          color: #d9a8ff;
+        }
+      }
+    }
+  }
+
+  .hero-photo {
+    flex: 0 0 290px;
+
+    figure {
+      margin: 0;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 18px;
+    }
+  }
+}
+
+// Homepage sections
+
+.home {
+  .home-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 200px;
+    gap: 3.5rem;
+    margin-top: 4.5rem;
+  }
+
+  .home-bio {
+    font-size: 1.12rem;
+
+    > p:first-child {
+      font-size: 1.45rem;
+      font-weight: 500;
+      line-height: 1.45;
+      letter-spacing: -0.012em;
+    }
+  }
+
+  .home-contact {
+    padding-top: 0.5rem;
+    font-size: 0.95rem;
+
+    p {
+      margin: 0;
+      color: var(--global-text-color-light);
+    }
+  }
+
+  section {
+    margin-top: 5.5rem;
+
+    > h2 {
+      margin-bottom: 1.75rem;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+    }
+  }
+}
+
+// Homepage papers: the newest one large, the others next to each other
+
+.home .publications ol.bibliography {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+
+  > li {
+    margin: 0;
+    padding: 1.25rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 18px;
+
+    > .row {
+      display: block;
+      margin: 0;
+
+      > div {
+        width: 100%;
+        max-width: none;
+        padding: 0;
+      }
+    }
+
+    .abbr {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: flex-start;
+      margin-bottom: 0.75rem;
+
+      figure {
+        width: 100%;
+        margin: 0 0 1rem;
+      }
+
+      abbr.badge {
+        width: auto !important;
+        margin: 0;
+        padding: 0.35rem 0.75rem;
+      }
+
+      img.preview {
+        height: 210px;
+        max-width: none;
+        padding: 12px;
+        object-fit: contain;
+      }
+    }
+
+    &:first-child {
+      grid-column: 1 / -1;
+      padding: 2rem;
+      background-color: var(--refresh-tint);
+      border-color: transparent;
+
+      > .row {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: 2rem;
+        align-items: start;
+
+        &::before,
+        &::after {
+          display: none;
+        }
+      }
+
+      .abbr {
+        margin: 0;
+
+        figure {
+          margin: 0.9rem 0 0;
+        }
+
+        // Label above the figure in the large card
+        flex-direction: column;
+
+        img.preview {
+          height: 270px;
+        }
+      }
+
+      .title {
+        font-size: 1.6rem;
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+        margin-bottom: 0.75rem;
+      }
+
+      .links a.btn {
+        color: #fff;
+        background-color: #881bd6;
+      }
+
+      div.abstract.hidden.open {
+        background-color: var(--global-bg-color);
+      }
+    }
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero .hero-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+    min-height: 0;
+    padding: 3rem 15px;
+  }
+
+  .hero .hero-photo {
+    flex: none;
+    width: 60%;
+  }
+
+  .home .home-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .home section {
+    margin-top: 4rem;
+  }
+
+  .home .publications ol.bibliography {
+    grid-template-columns: minmax(0, 1fr);
+
+    > li:first-child {
+      padding: 1.25rem;
+
+      > .row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+      }
+
+      .abbr img.preview {
+        height: 210px;
+      }
+
+      .title {
+        font-size: 1.3rem;
+      }
+    }
+  }
+}
+
+// Homepage news: the latest three or four items, older ones by scrolling.
+// The fade at the bottom shows that there is more.
+
+.home .news .table-responsive {
+  max-height: 24rem !important;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: auto;
+  padding-right: 0.75rem;
+  padding-bottom: 2.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--global-text-color-light) transparent;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 3rem), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 3rem), transparent);
+
+  &:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .home .news .table-responsive {
+    max-height: 27rem !important;
+  }
+}
+
+// Phones: the date above the text instead of next to it
+@media (max-width: 575.98px) {
+  .news table,
+  .news tbody,
+  .news tr,
+  .news th,
+  .news td {
+    display: block;
+    width: auto !important;
+  }
+
+  .news table th {
+    padding: 0.6rem 0 0;
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  .news table td {
+    padding: 0 0 0.6rem;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+}
+
+// Link below the news list
+
+.home .home-more {
+  margin: 0.75rem 0 0;
+  font-weight: 600;
+
+  a::after {
+    content: " \2192"; // arrow to the right
+  }
+}
+
+// Short announcement in the introduction
+
+.home .home-callout {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  background-color: var(--refresh-tint);
+  border-radius: 12px;
+}

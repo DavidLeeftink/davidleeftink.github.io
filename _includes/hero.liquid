@@ -1,0 +1,36 @@
+<!-- Homepage banner. The moving lines are drawn by the script at the bottom -->
+<header class="hero">
+  <canvas id="phase-portrait" data-style="{{ page.banner | default: 'particles' }}" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h1 class="post-title">
+        <span class="hero-first">{{ site.first_name }}</span>
+        <span class="hero-last">{{ site.last_name }}</span>
+      </h1>
+      {% if page.headline %}
+        <p class="hero-headline">{{ page.headline }}</p>
+      {% endif %}
+      {% if page.social %}
+        <div class="social hero-social">
+          <div class="contact-icons">{% include social.liquid %}</div>
+        </div>
+      {% endif %}
+    </div>
+    {% if page.profile.image %}
+      {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+      <div class="hero-photo">
+        {%
+          include figure.liquid loading="eager" path=profile_image_path class="img-fluid" sizes="(min-width: 768px) 290px, 60vw" alt="Portrait of David Leeftink"
+          cache_bust=true
+        %}
+      </div>
+    {% endif %}
+  </div>
+</header>
+{% if page.banner == 'waves' %}
+  <script defer src="{{ '/assets/js/phase-portrait-waves.js' | relative_url }}"></script>
+{% elsif page.banner == 'combined' %}
+  <script defer src="{{ '/assets/js/phase-portrait-combined.js' | relative_url }}"></script>
+{% else %}
+  <script defer src="{{ '/assets/js/phase-portrait.js' | relative_url }}"></script>
+{% endif %}

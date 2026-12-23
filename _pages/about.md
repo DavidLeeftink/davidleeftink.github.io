@@ -4,6 +4,9 @@ title: about
 permalink: /
 subtitle: #<a href='#'>Machine Learning, Control Theory, Reinforcement Learning</a>. 
 
+headline: "How can we make reliable decisions under model uncertainty?" # large text in the homepage banner
+banner: target # background: target, steer, particles, posterior, swarm, waves or combined
+
 profile:
   align: right
   image: prof_pic2_small_zoom.jpg
@@ -11,7 +14,7 @@ profile:
   more_info: >
     <p>Radboud University</p>
     <p>Nijmegen, the Netherlands </p>
-    <p> david.leeftink (at) ru.nl. </p>
+    <p>hdfleeftink (at) gmail.com</p>
 
 selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
@@ -19,7 +22,7 @@ social: true # includes social icons at the bottom of the page
 announcements:
   enabled: true # includes a list of news items
   scrollable: true # adds a vertical scroll bar if there are more than 3 news items
-  limit: 5 # leave blank to include all the news in the `_news` folder
+  limit: # leave blank to include all the news in the `_news` folder
 
 latest_posts:
   enabled: false
@@ -27,6 +30,8 @@ latest_posts:
   limit:  # leave blank to include all the blog posts
 ---
 I am a PhD candidate at the Donders Institute for Brain, Cognition and Behaviour (Radboud University), supervised by [Dr. Max Hinne](https://www.ru.nl/personen/hinne-m) and [Prof. Marcel van Gerven](https://www.ru.nl/personen/gerven-m-van).
+
+<p class="home-callout">I am looking for <strong>postdoc positions starting in autumn 2027</strong>. If my work fits your group, feel free to <a href="mailto:{{ site.data.socials.email | encode_email }}">reach out</a>.</p>
 
 My research focuses on reinforcement learning and control for dynamical systems under uncertainty. I approach deep **reinforcement learning** through the lens of *optimal control* and *probability* theory, aiming to understand and improve decision-making. 
 

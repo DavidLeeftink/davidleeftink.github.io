@@ -10,9 +10,9 @@
 @article{leeftink2026neuralcostatepolicies,
   title={Hidden States as Value Gradients: The Pontryagin Structure of Recurrent Policies}, 
   abstract={A key capability of intelligent agents is to act effectively under incomplete state observations. Recurrent policies address this by compressing observation histories into a hidden state. In this work, we show that the hidden state of a recurrent policy admits a control-theoretic interpretation: it plays the role of the co-state in Pontryagin's minimum principle, and the readout that maps it to actions implements control-Hamiltonian minimization. The hidden state thus tracks the gradient of the value function, encoding the optimality structure of the underlying control problem. We formalize this correspondence through a class of policies we refer to as co-state policies (CPs) and show that several modern recurrent cells implicitly realize this structure. The correspondence also allows for a co-state loss for actor-critic training, in which the critic's gradient serves as a target for the actor's hidden state. Empirically, we find that hidden states trained with the co-state loss encode co-state information beyond what is linearly decodable from the environment state alone, and that the loss improves policies both within and outside this class on challenging locomotion tasks, including the H1 and Berkeley humanoids. By connecting the minimum principle to recurrent memory, we provide a control-theoretic account of what hidden states compute in continuous control and a mechanism for shaping them toward optimality.},
-  author={Leeftink, David and Hinne, Max and van Gerven, Marcel},
-  year={2026},
-  journal={International Conference on Representation Learning (ICLR), 2027},
+  author={Leeftink, David and Hinne, Max and {van Gerven}, Marcel},
+  year={2027},
+  journal={International Conference on Learning Representations (ICLR)},
   eprint={2605.05373},
   archivePrefix={arXiv},
   primaryClass={cs.LG},
@@ -26,7 +26,7 @@
 
 @inproceedings{leeftink2025optimalcontrolprobabilisticdynamics,
 	abbr = {IEEE CDC},
-	author = {Leeftink, David and Yıldız, {\c C}a{\u g}atay and Ridderbusch, Steffen and Hinne, Max and Van Gerven, Marcel},
+	author = {Leeftink, David and Yıldız, {\c C}a{\u g}atay and Ridderbusch, Steffen and Hinne, Max and {van Gerven}, Marcel},
 	bibtex_show = {true},
 	booktitle = {2025 IEEE 64th Conference on Decision and Control (CDC)},
 	code = {https://github.com/DavidLeeftink/probabilistic-pontryagin-control},
@@ -50,7 +50,7 @@ issn = {0967-0661},
 doi = {https://doi.org/10.1016/j.conengprac.2026.106941},
 html = {https://www.sciencedirect.com/science/article/pii/S0967066126001851},
 
-author = {Leeftink, David and Doll, Roman and Visserman, Heleen and Post, Marco and Boughorbel, Faysal and Hinne, Max and {van} Gerven, Marcel},
+author = {Leeftink, David and Doll, Roman and Visserman, Heleen and Post, Marco and Boughorbel, Faysal and Hinne, Max and {van Gerven}, Marcel},
 keywords = {Bayesian optimization, Semiconductor manufacturing, Laser dicing, Laser separation, Machine learning, Process optimization},
 
 abstract = {Laser dicing of semiconductor wafers is a critical step in microelectronic manufacturing, where multiple sequential laser passes precisely separate individual dies from the wafer. Adapting this complex sequential process to new wafer materials typically requires weeks of expert effort to balance process speed, separation quality, and material integrity. We present the first automated discovery of production-ready laser dicing processes on an industrial LASER1205 dicing system. We formulate the problem as a non-linear, constrained multi-objective Bayesian optimization task, and introduce a sequential two-level fidelity strategy to minimize expensive destructive die-strength evaluations. On bare silicon and product wafers, our method autonomously delivers feasible configurations that match or exceed expert baselines in production speed, die strength, and structural integrity, using only technician-level operation. Post-hoc validation of different weight configurations of the utility functions reveals that multiple feasible solutions with qualitatively different trade-offs can be obtained from the final surrogate model. Expert-refinement of the discovered process can further improve production speed while preserving die strength and structural integrity, surpassing purely manual or automated methods.},
@@ -65,7 +65,7 @@ selected = {true}
 @article{kuccukouglu2025bayesian,
 	abbr = {J. Neural Engineering},
 	abstract = {Objective. The challenge in cortical neuroprosthetic vision is determining the optimal, safe stimulation patterns to evoke the desired light perceptions (`phosphenes') in blind individuals. Clinical studies gain insights into the perceptual characteristics of phosphenes through patient descriptions on provided stimulation protocols. However, the huge parameter space for multi-electrode stimulation makes it difficult to identify the optimality of the stimulation that lead to well-perceived phosphenes. A systematic search in the parameter space of the electrical stimulation is needed to achieve good perception. Bayesian optimization (BO) is a framework for finding optimal parameters efficiently. Using patient's perceptual feedback, a model of patient response based on iteratively generated stimulation protocols can be built to maximize perception quality. Approach. A patient implanted with an intracortical 96-channel microelectrode array in their visual cortex was iteratively presented with stimulation protocols, generated via BO vs. random generation (RG) in two separate experiments. Whereas standard BO methods do not scale well to problems with over a dozen inputs, we optimize a set of 40 electrode currents using trust region-based BO. The protocols determine the electrodes to stimulate and with how much current (0--50 µA), on a total current limit of 500 µA. The patient rated each stimulation's perceptual quality on a Likert scale, where 7 indicated the highest quality and 0 no perception. Main results. The patient ratings gradually converged on higher values with BO, compared to the RG experiment. BO gradually generated protocols with higher total current, in line with the patient preference for higher currents due to brighter phosphenes. Electrodes previously observed as effective in producing phosphene perception were chosen more by BO also with higher current allocation. Significance. This study demonstrates the power of BO in converging to optimal stimulation protocols based on patient feedback, providing an efficient search for stimulation parameters for clinical studies.},
-	author = {K{\"u}{\c{c}}{\"u}ko{\u{g}}lu, Burcu and Soo, Leili and Leeftink, David and Grani, Fabrizio and Soto Sanchez, Cristina and G{\"u}{\c{c}}l{\"u}, Umut and van Gerven, Marcel A. J. and Fernandez, Eduardo},
+	author = {K{\"u}{\c{c}}{\"u}ko{\u{g}}lu, Burcu and Soo, Leili and Leeftink, David and Grani, Fabrizio and Soto Sanchez, Cristina and G{\"u}{\c{c}}l{\"u}, Umut and {van Gerven}, Marcel and Fernandez, Eduardo},
 	bibtex_show = {true},
 	code = {https://github.com/burcukoglu/BOPhos},
 	doi = {10.1088/1741-2552/adeae9},
@@ -100,13 +100,13 @@ selected = {true}
 	volume = {26},
 	year = {2024},
 	bdsk-url-1 = {https://doi.org/10.3390/e26080695},
-	selected = {true}
+	selected = {false}
 }
 
 @article{hinne2022bayesian,
 	abbr = {PLOS ONE},
 	abstract = {Quasi-experimental research designs, such as regression discontinuity and interrupted time series, allow for causal inference in the absence of a randomized controlled trial, at the cost of additional assumptions. In this paper, we provide a framework for discontinuity-based designs using Bayesian model averaging and Gaussian process regression, which we refer to as `Bayesian nonparametric discontinuity design', or BNDD for short. BNDD addresses the two major shortcomings in most implementations of such designs: overconfidence due to implicit conditioning on the alleged effect, and model misspecification due to reliance on overly simplistic regression models. With the appropriate Gaussian process covariance function, our approach can detect discontinuities of any order, and in spectral features. We demonstrate the usage of BNDD in simulations, and apply the framework to determine the effect of running for political positions on longevity, of the effect of an alleged historical phantom border in the Netherlands on Dutch voting behaviour, and of Kundalini Yoga meditation on heart rate.},
-	author = {Hinne, Max and Leeftink, David and van Gerven, Marcel A. J. and Ambrogioni, Luca},
+	author = {Hinne, Max and Leeftink, David and {van Gerven}, Marcel and Ambrogioni, Luca},
 	bibtex_show = {true},
 	code = {https://github.com/mhinne/BNQD},
 	doi = {10.1371/journal.pone.0270310},
@@ -119,7 +119,7 @@ selected = {true}
 	title = {{Bayesian} model averaging for nonparametric discontinuity design},
 	volume = {17},
 	year = {2022},
-	selected = {true},
+	selected = {false},
 	bdsk-url-1 = {https://doi.org/10.1371/journal.pone.0270310}}
 
 @inproceedings{leeftink2020spectral,
@@ -127,12 +127,12 @@ selected = {true}
 	abstract = {Quasi-experimental designs allow researchers to determine the effect of a treatment, even when randomized controlled trials are infeasible. A prominent example is interrupted time series (ITS) design, in which the effect of an intervention is determined by comparing the extrapolation of a model trained on data acquired up to moment of intervention, with the interpolation by a model trained on data up to the intervention. Typical approaches for ITS use (segmented) linear regression, and consequently ignore many of the spectral features of time series data. In this paper, we propose a Bayesian nonparametric approach to ITS, that uses Gaussian process regression and the spectral mixture kernel. This approach can capture more structure of the time series than traditional methods like linear regression or AR(I)MA models, which improves the extrapolation performance, and hence the accuracy of causal inference. We demonstrate our approach in simulations, and use it to determine the causal effect of Kundalini yoga meditation on heart rate oscillations. We show that our approach is able to detect the causal effect of interventions that alter the spectral features of these time series. },
 	author = {Leeftink, David and Hinne, Max},
 	bibtex_show = {true},
-	booktitle = {Machine Learning for Health (workshop at NeurIPS, 2020},
+	booktitle = {Machine Learning for Health (workshop at NeurIPS)},
 	code = {https://github.com/DavidLeeftink/Spectral-Discontinuity-Design},
 	html = {https://proceedings.mlr.press/v136/leeftink20a.html},
 	organization = {PMLR},
 	pages = {213--225},
 	preview = {sdd3.jpg},
-	selected = {true},
+	selected = {false},
 	title = {Spectral discontinuity design: Interrupted time series with spectral mixture kernels},
 	year = {2020}}
