@@ -28,11 +28,16 @@
     - title: B.A. in Philosophy
       year: 2014 - 2019
       institution: Radboud University, Nijmegen, The Netherlands
-   
 
 - title: Experience
   type: time_table
   contents:
+    - title: Visiting Researcher
+      institution: Intelligent Autonomous Systems (IAS) Lab, TU Darmstadt, Germany
+      year: 2026
+      description:
+        - Host - Prof. Jan Peters
+        - Tactile manipulation, combining flow matching policies with ideas from optimal control
     - title: Affiliated PhD Student
       institution: ASM Pacific Technology
       year: 2023 - April 2027
@@ -54,6 +59,8 @@
 - title: Talks
   type: time_table
   contents:
+    - title: From Micrometer-Precision Control to Deep-Space Planning: Navigating Uncertainty in Autonomous Systems
+      institution: Research Seminar (Oberseminar Intelligent Autonomous Systems), TU Darmstadt.
     - title: Probabilistic Pontryagin's Principle for Model-Based Reinforcement Learning in Continuous-Time
       institution: Workshop on Theory of Control and Reinforcement Learning, CWI Amsterdam, 2025.
       description:
@@ -82,5 +89,5 @@
   type: list
   contents:
     - I am an enthusiastic guitarist and enjoy playing both electric guitar (jazz, fusion, rock) and acoustic guitar (classical, bossa nova, fingerstyle). 
-    - I also enjoy listening to music (see also my <a href="/albums/">current musicshelf</a>), reading (see also my <a href="/books/">current bookshelf</a>), traveling, hiking, movies, games, attending concerts, and probably quite some more things.
+    - I also enjoy listening to music (see also my <a href="/albums/">current musicshelf</a>), reading (see also my <a href="/books/">current bookshelf</a>), traveling, hiking, movies, games, and attending concerts.
 
