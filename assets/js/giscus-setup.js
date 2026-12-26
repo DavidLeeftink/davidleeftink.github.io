@@ -1,7 +1,7 @@
 function determineGiscusTheme() {
   
     let theme =
-      localStorage.getItem("theme") ||
+      sessionStorage.getItem("theme") ||
       document.documentElement.getAttribute("data-theme") ||
       "system";
 
