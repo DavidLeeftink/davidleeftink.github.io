@@ -45,12 +45,13 @@
     <dd>\(u^{\star} = \arg\min_u \mathbb{E}_{\theta \sim p(\theta \mid \mathcal{D})}\left[\mathcal{H}_\theta\right]\)</dd>
   </dl>
   <p>
-    Each line represents an ensemble realization in the Hamiltonian phase plane. All of them receive the same control input \(u^{\star}\), which
-    minimizes the mean Hamiltonian.
+    Each line represents an ensemble realization, like the model samples an agent plans with in model-based RL. All of them receive the same control
+    input \(u^{\star}\), which minimizes the mean Hamiltonian. Figure 1 of <a href="https://arxiv.org/html/2504.02543v3">our CDC paper</a> shows the
+    same system in more detail, including the expected Hamiltonian and the optimal control law over time.
   </p>
   <p>
-    Figure 1 of <a href="https://arxiv.org/html/2504.02543v3">our CDC paper</a> shows the same system in more detail, including the expected
-    Hamiltonian and the optimal control law over time.
+    The co-state \(\lambda\) summarizes what matters about the future for the current decision. In
+    <a href="https://arxiv.org/abs/2605.05373">our ICLR paper</a>, we use it to understand memory in deep RL.
   </p>
 </div>
 {% if page.banner == 'waves' %}
