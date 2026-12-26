@@ -55,7 +55,8 @@
   const QX = 0.5; // state cost
   const SPREAD = 0.0001;
   const HORIZON = 6;
-  const PACE = 0.016; // time per frame
+  const EVEN = 0.032; // distance per frame of the fastest line in a group
+  const LONGEST = 0.028; // longest time step, for the slow last part
   const FIRST = 4.4; // smallest starting point in the table
   const ENSEMBLES = [
     {
@@ -174,7 +175,7 @@
   }
 
   function addGroup(x, p, color) {
-    if (ENSEMBLE && groups.length > 5) return; // let the lines on their way arrive first
+    if (ENSEMBLE && groups.length > 4) return; // let the lines on their way arrive first
     if (CONTROL) return addTargetGroup(x);
     const particles = [];
     const count = STYLE === "posterior" ? 1 : PARTICLES;
@@ -197,7 +198,7 @@
   // always towards the target in the middle
   function addNextTargetGroup() {
     side = -side;
-    if (ENSEMBLE) return addEnsemble(side * random(0.72, 0.97) * Math.min(7.2, width / 2 / scale));
+    if (ENSEMBLE) return addEnsemble(side * random(0.72, 0.97) * Math.min(6.6, width / 2 / scale));
     addTargetGroup(side * random(0.76, 0.97) * Math.min(5.2, width / 2 / scale));
   }
 
@@ -224,7 +225,7 @@
     // The line for theta = 1, under the same control. Drawn last, on top
     const mean = set.start[row].reduce((a, b) => a + b) / set.z.length;
     particles.push(makeParticle([from, way * mean], 1, WHITE));
-    groups.push({ particles: particles, age: 0, level: 0, life: 600, shared: true, start: particles.map((one) => one.trail[0]), target: 0 });
+    groups.push({ particles: particles, age: 0, level: 0, life: Infinity, shared: true, time: 0, start: particles.map((one) => one.trail[0]), target: 0 });
     if (groups.length > 6) groups.shift();
   }
 
@@ -240,11 +241,17 @@
     const shift = (states, k, dt) => states.map((s, i) => [s[0] + dt * k[i][0], s[1] + dt * k[i][1]]);
     const now = lines.map((one) => one.s);
     const a = slope(now);
-    const b = slope(shift(now, a, PACE / 2));
-    const c = slope(shift(now, b, PACE / 2));
-    const d = slope(shift(now, c, PACE));
+    // The system itself is much faster far away from the target. Smaller time steps there
+    // give an even speed on the screen, along exactly the same lines
+    const fastest = Math.max(...a.map((v) => Math.hypot(v[0], v[1])));
+    const dt = Math.min(LONGEST, EVEN / fastest, HORIZON - group.time);
+    group.time += dt;
+    if (group.time >= HORIZON - 1e-9) group.life = group.age + 200; // arrived: the trail fades
+    const b = slope(shift(now, a, dt / 2));
+    const c = slope(shift(now, b, dt / 2));
+    const d = slope(shift(now, c, dt));
     lines.forEach((one, i) => {
-      one.s = one.s.map((v, j) => v + (PACE / 6) * (a[i][j] + 2 * b[i][j] + 2 * c[i][j] + d[i][j]));
+      one.s = one.s.map((v, j) => v + (dt / 6) * (a[i][j] + 2 * b[i][j] + 2 * c[i][j] + d[i][j]));
     });
   }
 
@@ -471,8 +478,7 @@
       } else if (group.age % (STYLE === "posterior" ? 50 : SPLIT_EVERY) === 0) {
         split(group);
       }
-      const moving = !group.shared || group.age * PACE <= HORIZON;
-      if (group.shared && moving) moveTogether(group);
+      if (group.shared && group.life === Infinity) moveTogether(group);
       group.particles.forEach((one) => {
         if (!group.shared) move(one, group);
         one.trail.push(toScreen(...one.s));
@@ -489,7 +495,7 @@
     if (STYLE === "target" || ENSEMBLE) {
       groups.forEach((group) => {
         // The first particle that touches the target makes it appear
-        if (group.arrived || (ENSEMBLE ? group.age * PACE < 0.8 * HORIZON : !group.particles.some((one) => Math.abs(one.s[0] - group.target) < 0.05))) return;
+        if (group.arrived || (ENSEMBLE ? group.time < 0.8 * HORIZON : !group.particles.some((one) => Math.abs(one.s[0] - group.target) < 0.05))) return;
         group.arrived = true;
         pulses.push({ x: group.target, age: 0 });
       });
@@ -569,7 +575,7 @@
     if (before === null) before = now - STEP;
     const passed = now - before;
     before = now;
-    owed += Math.min(passed, 100);
+    owed += Math.min(passed, 50); // no jump after a short hiccup
     checkSpeed(passed);
     const steps = Math.floor(owed / STEP + 0.05);
     if (steps < (slow > 1 ? 2 : 1)) return;
@@ -660,7 +666,7 @@
   function start(event) {
     const now = Date.now();
     if (still.matches || (STYLE === "steer" && event.type === "pointermove")) return; // tap or click only
-    if (event.type === "pointermove" && now - last < 450) return;
+    if (event.type === "pointermove" && now - last < (ENSEMBLE ? 1800 : 450)) return;
     last = now;
     const box = canvas.getBoundingClientRect();
     const s = toState(event.clientX - box.left, event.clientY - box.top);
