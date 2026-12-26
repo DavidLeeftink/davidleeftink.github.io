@@ -174,7 +174,7 @@
   }
 
   function addGroup(x, p, color) {
-    if (ENSEMBLE && Math.abs(x) < 3.6) return addLoose([x, p]);
+    if (ENSEMBLE && groups.length > 5) return; // let the lines on their way arrive first
     if (CONTROL) return addTargetGroup(x);
     const particles = [];
     const count = STYLE === "posterior" ? 1 : PARTICLES;
@@ -394,9 +394,9 @@
   // Style "target": single particles without control, away from the target
   const awayFrom = () => Math.min(3.7, (0.62 * width) / 2 / scale); // horizontal distance to keep
 
-  function addLoose(at) {
-    const s = at || [random(-0.5, 0.5) * (width / scale), random(-0.48, 0.48) * (height / scale)];
-    if (!at && Math.abs(s[0]) < awayFrom()) return;
+  function addLoose() {
+    const s = [random(-0.5, 0.5) * (width / scale), random(-0.48, 0.48) * (height / scale)];
+    if (Math.abs(s[0]) < awayFrom()) return;
     loose.push({ s: s, trail: [toScreen(...s)], age: 0, life: random(260, 620) });
   }
 

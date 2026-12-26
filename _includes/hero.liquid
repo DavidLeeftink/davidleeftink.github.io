@@ -54,9 +54,9 @@
   </p>
 </div>
 {% if page.banner == 'waves' %}
-  <script defer src="{{ '/assets/js/phase-portrait-waves.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/phase-portrait-waves.js' | relative_url | bust_file_cache }}"></script>
 {% elsif page.banner == 'combined' %}
-  <script defer src="{{ '/assets/js/phase-portrait-combined.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/phase-portrait-combined.js' | relative_url | bust_file_cache }}"></script>
 {% else %}
-  <script defer src="{{ '/assets/js/phase-portrait.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/phase-portrait.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}
