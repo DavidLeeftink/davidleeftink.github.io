@@ -26,7 +26,33 @@
       </div>
     {% endif %}
   </div>
+  <button class="hero-note-open" type="button" popovertarget="hero-note">Figure explanation</button>
 </header>
+
+<!-- Explanation of the moving lines, opens after a click on the small text in the banner -->
+<div class="hero-note" id="hero-note" popover aria-labelledby="hero-note-title">
+  <button class="hero-note-close" type="button" popovertarget="hero-note" popovertargetaction="hide" aria-label="Close">&times;</button>
+  <h2 id="hero-note-title">Non-linear optimal control under uncertainty</h2>
+  <p>The background shows a control-Hamiltonian system, with the state \(x\) on the x-axis and the co-state \(\lambda\) on the y-axis.</p>
+  <dl>
+    <dt>Dynamics</dt>
+    <dd>\(\dot{x} = f_\theta(x, u) = \theta \sin x + u\)</dd>
+    <dt>Running cost</dt>
+    <dd>\(L(x, u) = \tfrac{1}{2} q\, x^2 + \tfrac{1}{2} u^2\)</dd>
+    <dt>Hamiltonian</dt>
+    <dd>\(\mathcal{H}_\theta = L(x, u) + \lambda f_\theta(x, u)\)</dd>
+    <dt>Optimal control</dt>
+    <dd>\(u^{\star} = \arg\min_u \mathbb{E}_{\theta \sim p(\theta \mid \mathcal{D})}\left[\mathcal{H}_\theta\right]\)</dd>
+  </dl>
+  <p>
+    Each line represents an ensemble realization in the Hamiltonian phase plane. All of them receive the same control input \(u^{\star}\), which
+    minimizes the mean Hamiltonian.
+  </p>
+  <p>
+    Figure 1 of <a href="https://arxiv.org/html/2504.02543v3">our CDC paper</a> shows the same system in more detail, including the expected
+    Hamiltonian and the optimal control law over time.
+  </p>
+</div>
 {% if page.banner == 'waves' %}
   <script defer src="{{ '/assets/js/phase-portrait-waves.js' | relative_url }}"></script>
 {% elsif page.banner == 'combined' %}

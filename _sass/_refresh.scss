@@ -577,6 +577,141 @@ body {
   }
 }
 
+// Small text in the banner that explains the moving lines
+
+.hero .hero-note-open {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1rem;
+  z-index: 3;
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  color: #d3bfe6;
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1.3;
+  text-decoration: underline;
+  text-decoration-color: rgba(211, 191, 230, 0.45);
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    color: #fff;
+  }
+}
+
+.hero-note {
+  box-sizing: border-box;
+  width: 35rem;
+  max-width: 92vw;
+  max-height: 92vh;
+  margin: auto;
+  padding: 1.7rem 1.8rem 1.6rem;
+  border: 0;
+  border-radius: 18px;
+  background-color: var(--global-bg-color);
+  color: var(--global-text-color);
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow: auto;
+  box-shadow: 0 20px 60px rgba(36, 8, 63, 0.35);
+
+  &::backdrop {
+    background-color: rgba(36, 8, 63, 0.45);
+  }
+
+  h2 {
+    margin: 0 2.2rem 0.7rem 0;
+    font-size: 1.35rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  p {
+    margin: 0 0 0.85rem;
+
+    &:last-child {
+      margin: 0;
+    }
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.3rem 1.1rem;
+    align-items: baseline;
+    margin: 0 0 0.95rem;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    background-color: var(--refresh-tint);
+  }
+
+  dt {
+    font-size: 0.9rem;
+    font-weight: 500;
+    opacity: 0.75;
+  }
+
+  dd {
+    min-width: 0;
+    margin: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+}
+
+.hero-note-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--refresh-tint);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero .hero-note-open {
+    right: 15px;
+    bottom: 0.3rem;
+    font-size: 0.8rem;
+  }
+
+  .hero-note {
+    padding: 1.35rem 1.2rem;
+    font-size: 0.95rem;
+
+    dl {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    dd + dt {
+      margin-top: 0.4rem;
+    }
+  }
+}
+
+// Browsers from before 2024 cannot open the explanation, so they do not show it
+@supports not selector(:popover-open) {
+  .hero .hero-note-open,
+  .hero-note {
+    display: none;
+  }
+}
+
 // Homepage sections
 
 .home {
