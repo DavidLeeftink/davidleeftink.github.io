@@ -33,11 +33,9 @@ I am a PhD candidate at the Donders Institute for Brain, Cognition and Behaviour
 
 <p class="home-callout">I am looking for <strong>postdoc positions starting in autumn 2027</strong>. If you know of a group where my work might fit, I'd be happy to <a href="mailto:{{ site.data.socials.email | encode_email }}">hear from you</a>.</p>
 
-My research focuses on reinforcement learning and control for dynamical systems under uncertainty. I approach deep **reinforcement learning** through the lens of *optimal control* and *probability* theory, aiming to understand and improve decision-making. 
+My research focuses on reinforcement learning and control for dynamical systems under uncertainty, in particular on how agents should plan and what they need to remember. I approach deep **reinforcement learning** through the lens of *optimal control* and *probability* theory, aiming to understand and improve decision-making.
 
-I also work on Bayesian optimization for high-cost and real-world settings, such as [semiconductor manufacturing](https://www.sciencedirect.com/science/article/pii/S0967066126001851) and [neural implants](https://iopscience.iop.org/article/10.1088/1741-2552/adeae9/meta).
-
-My goal is to develop methods that are robust and deployable in real-world systems.
+In practice, I apply these methods to a wide range of real-world systems, from robotics and space flight to [semiconductor manufacturing](https://www.sciencedirect.com/science/article/pii/S0967066126001851) and [neural implants](https://iopscience.iop.org/article/10.1088/1741-2552/adeae9/meta). My goal is to develop methods that are robust and deployable in real-world systems.
 
 <!--
 A central question in my work is: how can we make **reliable decisions under model uncertainty?**
