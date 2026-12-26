@@ -4,7 +4,7 @@ title: about
 permalink: /
 subtitle: #<a href='#'>Machine Learning, Control Theory, Reinforcement Learning</a>. 
 
-headline: "How can we make reliable decisions under model uncertainty?" # large text in the homepage banner
+headline: "How should agents plan and remember under uncertainty?" # large text in the homepage banner
 banner: ensemble # background: ensemble, target, steer, particles, posterior, swarm, waves or combined
 
 profile:
