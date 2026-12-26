@@ -5,7 +5,7 @@ permalink: /
 subtitle: #<a href='#'>Machine Learning, Control Theory, Reinforcement Learning</a>. 
 
 headline: "How should agents plan and remember under uncertainty?" # large text in the homepage banner
-banner: ensemble # background: ensemble, target, steer, particles, posterior, swarm, waves or combined
+banner: ensemble # background: ensemble, target, steer, particles, posterior, swarm, waves or combined (the last two only suit the night mode)
 
 profile:
   align: right

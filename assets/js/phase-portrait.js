@@ -36,15 +36,36 @@
   const UNCERTAINTY = 0.28; // largest difference in theta
   const TRAIL = ["ensemble", "target", "steer"].includes(canvas.dataset.style) ? 290 : 170; // length of the trails
   const DT = 0.012; // speed
-  const COLORS = ["217, 168, 255", "217, 168, 255", "143, 227, 166"]; // purple, purple, green
   const Q = 1.6; // state cost
 
   const STYLE = canvas.dataset.style || "particles";
   const ENSEMBLE = STYLE === "ensemble"; // one shared control for all lines of a group
   const CONTROL = ENSEMBLE || STYLE === "target" || STYLE === "steer"; // particles go to a target
-  const WHITE = "255, 255, 255";
-  const LOW = [190, 134, 255]; // purple: lower theta
-  const HIGH = [104, 236, 140]; // green: higher theta
+  // Colors of the lines on the light banner (day) and on the dark banner (night).
+  // The background itself is set in _sass/_refresh.scss
+  const DAY = {
+    main: "36, 8, 63", // the line for theta = 1, and the target
+    low: [112, 56, 206], // purple: lower theta
+    high: [8, 134, 92], // green: higher theta
+    lighter: 0.3, // how much lighter some of the lines are
+    colors: ["140, 100, 210", "140, 100, 210", "8, 134, 92"], // loose particles: purple, purple, green
+    field: "120, 80, 190", // thin lines in the background
+    fieldStrength: 0.22,
+    tracers: "110, 100, 125, ",
+  };
+  const NIGHT = {
+    main: "255, 255, 255",
+    low: [190, 134, 255],
+    high: [104, 236, 140],
+    lighter: 0.42,
+    colors: ["217, 168, 255", "217, 168, 255", "143, 227, 166"],
+    field: "217, 168, 255",
+    fieldStrength: 0.2,
+    tracers: "206, 200, 214, ",
+  };
+  const page = document.documentElement;
+  const now = () => (page.dataset.theme === "dark" ? NIGHT : DAY);
+  let look = now();
   const LOOSE = 7; // style "target": uncontrolled particles, on a wide screen
   const PULSE = STYLE === "target" || ENSEMBLE ? 85 : 120; // frames that the target stays visible
   const TRACERS = 0.00105; // swarm: tiny particles per pixel
@@ -146,7 +167,7 @@
     field.height = Math.round(height * sharp);
     const g = field.getContext("2d");
     g.scale(sharp, sharp);
-    g.strokeStyle = STYLE === "swarm" ? "rgba(217, 168, 255, 0.07)" : narrow ? "rgba(217, 168, 255, 0.1)" : "rgba(217, 168, 255, 0.2)";
+    g.strokeStyle = "rgba(" + look.field + ", " + look.fieldStrength * (STYLE === "swarm" ? 0.35 : narrow ? 0.5 : 1) + ")";
     g.lineWidth = 1;
     g.lineJoin = "round";
     const reachX = Math.max(centerX, width - centerX) / scale + 1;
@@ -168,7 +189,7 @@
     }
   }
 
-  const mix = (c) => LOW.map((v, i) => Math.round(v + (HIGH[i] - v) * Math.max(0, Math.min(1, c * 0.6 + 0.5)))).join(", ");
+  const mix = (c) => look.low.map((v, i) => Math.round(v + (look.high[i] - v) * Math.max(0, Math.min(1, c * 0.6 + 0.5)))).join(", ");
 
   function makeParticle(s, theta, color) {
     return { s: s, theta: theta, goal: theta, c: 0, trail: [toScreen(...s)], color: color };
@@ -182,7 +203,7 @@
     const around = STYLE === "posterior" ? 0 : 0.13;
     for (let i = 0; i < count; i++) {
       const s = [x + random(-around, around), p + random(-around, around)];
-      particles.push(makeParticle(s, 1, STYLE === "posterior" ? WHITE : color));
+      particles.push(makeParticle(s, 1, STYLE === "posterior" ? look.main : color));
     }
     groups.push({ particles: particles, age: 0, level: 0, life: random(420, 660) });
     if (groups.length > GROUPS + 3) groups.shift();
@@ -191,7 +212,7 @@
   function addRandomGroup() {
     const x = random(-0.5, 0.5) * (width / scale);
     const p = random(-0.4, 0.4) * (height / scale);
-    addGroup(x, p, COLORS[Math.floor(Math.random() * COLORS.length)]);
+    addGroup(x, p, look.colors[Math.floor(Math.random() * look.colors.length)]);
   }
 
   // Style "target": groups start from the left and from the right in turn,
@@ -211,9 +232,9 @@
 
   // Shades of purple below the target and of green above it, as in the CDC paper
   function shade(way, c) {
-    const base = way < 0 ? LOW : HIGH;
+    const base = way < 0 ? look.low : look.high;
     const light = Math.max(-1, Math.min(1, c));
-    return base.map((v) => Math.round(light > 0 ? v + (255 - v) * 0.42 * light : v * (1 + 0.22 * light))).join(", ");
+    return base.map((v) => Math.round(light > 0 ? v + (255 - v) * look.lighter * light : v * (1 + 0.22 * light))).join(", ");
   }
 
   function addEnsemble(x) {
@@ -224,7 +245,7 @@
     const particles = set.z.map((z, i) => makeParticle([from, way * set.start[row][i]], 1 + SPREAD * z, shade(way, z / 2)));
     // The line for theta = 1, under the same control. Drawn last, on top
     const mean = set.start[row].reduce((a, b) => a + b) / set.z.length;
-    particles.push(makeParticle([from, way * mean], 1, WHITE));
+    particles.push(makeParticle([from, way * mean], 1, look.main));
     groups.push({ particles: particles, age: 0, level: 0, life: Infinity, shared: true, time: 0, start: particles.map((one) => one.trail[0]), target: 0 });
     if (groups.length > 6) groups.shift();
   }
@@ -265,7 +286,7 @@
     for (let i = 0; i < count; i++) {
       const nominal = i === count - 1; // drawn last, on top
       const c = nominal ? 0 : random(-1, 1);
-      const one = makeParticle([x, 0], 1 + 0.675 * c, nominal ? WHITE : shade(way, 0));
+      const one = makeParticle([x, 0], 1 + 0.675 * c, nominal ? look.main : shade(way, 0));
       one.way = way;
       one.s[1] = optimalCostate(one);
       one.trail = [toScreen(...one.s)];
@@ -312,11 +333,11 @@
       group.level += 1;
       const shift = 0.5 ** group.level;
       group.particles.slice().forEach((from) => {
-        if (from.color === WHITE && group.level > 1) return;
+        if (from.color === look.main && group.level > 1) return;
         for (const way of [-1, 1]) {
           const c = from.c + way * shift;
           const color = from.way ? shade(from.way, c) : mix(c * 1.5);
-          if (way === 1 && from.color !== WHITE) {
+          if (way === 1 && from.color !== look.main) {
             from.c = c;
             from.goal = 1 + strength * c;
             from.color = color;
@@ -378,7 +399,7 @@
   function drawTracers() {
     ctx.lineJoin = "round";
     // Neutral and faint next to controlled particles
-    const tint = STYLE === "steer" ? "206, 200, 214, " : "217, 168, 255, ";
+    const tint = STYLE === "steer" ? look.tracers : look.colors[0] + ", ";
     const strength = STYLE === "steer" ? 0.55 : 1;
     tracers.forEach((one) => {
       const fade = Math.min(1, one.age / 30, (one.life - one.age) / 40);
@@ -431,7 +452,7 @@
         const from = t.length - 1 - k * 22;
         const to = Math.max(0, from - 22);
         if (from <= to) break;
-        ctx.strokeStyle = "rgba(" + COLORS[0] + ", " + fade * 0.8 * (1 - k / 5) + ")";
+        ctx.strokeStyle = "rgba(" + look.colors[0] + ", " + fade * 0.8 * (1 - k / 5) + ")";
         ctx.beginPath();
         ctx.moveTo(t[from][0], t[from][1]);
         for (let i = from - 3; i > to; i -= 3) ctx.lineTo(t[i][0], t[i][1]);
@@ -439,7 +460,7 @@
         ctx.stroke();
       }
       const end = t[t.length - 1];
-      ctx.fillStyle = "rgba(" + COLORS[0] + ", " + fade + ")";
+      ctx.fillStyle = "rgba(" + look.colors[0] + ", " + fade + ")";
       ctx.beginPath();
       ctx.arc(end[0], end[1], 2.3, 0, 2 * Math.PI);
       ctx.fill();
@@ -452,7 +473,7 @@
       const at = toScreen(pulse.x, 0);
       const t = pulse.age / PULSE;
       const ring = (radius, alpha) => {
-        ctx.strokeStyle = "rgba(255, 255, 255, " + alpha + ")";
+        ctx.strokeStyle = "rgba(" + look.main + ", " + alpha + ")";
         ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.arc(at[0], at[1], radius, 0, 2 * Math.PI);
@@ -463,7 +484,7 @@
         if (u > 0) ring(5 + (narrow ? 18 : 42) * Math.sqrt(u), 0.8 * (1 - u) ** 1.6);
       }
       if (STYLE === "target" || ENSEMBLE) return ring(5, 0.95 * Math.min(1, pulse.age / 6) * (1 - t) ** 0.8);
-      ctx.fillStyle = "rgba(255, 255, 255, " + (1 - t) ** 1.2 + ")";
+      ctx.fillStyle = "rgba(" + look.main + ", " + (1 - t) ** 1.2 + ")";
       ctx.beginPath();
       ctx.arc(at[0], at[1], 4.5, 0, 2 * Math.PI);
       ctx.fill();
@@ -554,7 +575,7 @@
       if (group.start && width >= 992) {
         // Small open circles where the trajectories start
         const shown = fade * Math.max(0, 1 - Math.max(0, group.age - 150) / 100);
-        ctx.strokeStyle = "rgba(255, 255, 255, " + shown * 0.7 + ")";
+        ctx.strokeStyle = "rgba(" + look.main + ", " + shown * 0.7 + ")";
         ctx.lineWidth = 1;
         group.start.forEach((at) => {
           ctx.beginPath();
@@ -649,6 +670,14 @@
   resize();
   update();
 
+  // Day or night: start again in the other colors
+  new MutationObserver(() => {
+    if (look === now()) return;
+    look = now();
+    width = 0;
+    resize();
+  }).observe(page, { attributeFilter: ["data-theme"] });
+
   window.addEventListener("resize", resize);
   // The banner grows when the photo has loaded
   if ("ResizeObserver" in window) new ResizeObserver(resize).observe(canvas);
@@ -670,7 +699,7 @@
     last = now;
     const box = canvas.getBoundingClientRect();
     const s = toState(event.clientX - box.left, event.clientY - box.top);
-    addGroup(s[0], s[1], "255, 255, 255");
+    addGroup(s[0], s[1], look.main);
   }
   canvas.parentElement.addEventListener("pointermove", start);
   canvas.parentElement.addEventListener("pointerdown", start);

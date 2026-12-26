@@ -713,6 +713,140 @@ body {
   }
 }
 
+// Day and night
+//
+// The dark violet above is the night mode. In day mode the menu bar and the
+// banner are light. To try other colors, change these two:
+
+$day-left: #efe8fa; // lilac, on the side of the purple lines
+$day-right: #e3f3ea; // mint, on the side of the green lines
+
+$day-background: linear-gradient(to right, $day-left 25%, $day-right 90%);
+
+html:not([data-theme="dark"]) {
+  .navbar,
+  .hero {
+    background: $day-background;
+  }
+
+  .navbar .dropdown-menu {
+    background-color: $day-left;
+  }
+
+  .navbar.navbar-light {
+    .navbar-brand,
+    .navbar-brand span,
+    #light-toggle,
+    #light-toggle i,
+    #search-toggle,
+    #search-toggle .nav-link,
+    #search-toggle i,
+    .dropdown-item {
+      color: #4a3a5e !important;
+    }
+
+    .dropdown-item:hover {
+      background-color: #fff;
+    }
+
+    .navbar-nav .nav-item .nav-link {
+      color: #4a3a5e;
+
+      &:hover {
+        color: #24083f;
+      }
+    }
+
+    .navbar-nav .nav-item.active > .nav-link {
+      color: #24083f;
+      box-shadow: inset 0 -2px 0 #7a2fd0;
+    }
+  }
+
+  .navbar-toggler .icon-bar {
+    background-color: #24083f;
+  }
+
+  .hero {
+    &::after {
+      background-image: linear-gradient(to right, rgba($day-left, 0.6) 30%, rgba($day-left, 0) 60%);
+    }
+
+    .post-title span {
+      color: #24083f;
+    }
+
+    .hero-headline {
+      color: #55406f;
+    }
+
+    .hero-social .contact-icons a {
+      i::before {
+        color: #24083f;
+      }
+
+      &:hover i::before {
+        color: #7a2fd0;
+      }
+    }
+
+    .hero-note-open {
+      color: #4c2a78;
+      text-decoration-color: rgba(76, 42, 120, 0.6);
+
+      &:hover,
+      &:focus-visible {
+        color: #24083f;
+      }
+    }
+
+    // Phones: the lines fade in below the text, under a copy of the background
+    @media (max-width: 767.98px) {
+      &::after {
+        top: 0;
+        height: auto;
+        background: $day-background;
+        -webkit-mask-image: linear-gradient(to top, transparent 130px, #000 200px);
+        mask-image: linear-gradient(to top, transparent 130px, #000 200px);
+      }
+    }
+  }
+}
+
+// The button in the menu bar shows a moon by day and a sun by night
+
+html[data-theme-setting] {
+  #light-toggle-system {
+    display: none;
+  }
+
+  #light-toggle-dark,
+  #light-toggle-light {
+    padding-left: 10px;
+    padding-top: 12px;
+  }
+
+  &:not([data-theme="dark"]) {
+    #light-toggle-dark {
+      display: block;
+    }
+
+    #light-toggle-light {
+      display: none;
+    }
+  }
+
+  &[data-theme="dark"] {
+    #light-toggle-dark {
+      display: none;
+    }
+
+    #light-toggle-light {
+      display: block;
+    }
+  }
+}
+
 // Homepage sections
 
 .home {

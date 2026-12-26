@@ -5,7 +5,7 @@ permalink: /assets/js/giscus-setup.js
 function determineGiscusTheme() {
   {% if site.enable_darkmode %}
     let theme =
-      localStorage.getItem("theme") ||
+      sessionStorage.getItem("theme") ||
       document.documentElement.getAttribute("data-theme") ||
       "system";
 
